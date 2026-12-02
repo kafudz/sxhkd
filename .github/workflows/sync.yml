@@ -1,0 +1,32 @@
+name: Mirror to GitLab
+
+on:
+  push:
+    branches: ['**']
+    tags: ['**']
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: gitlab-mirror
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: FahimFBA/github-to-gitlab-sync@v1
+        with:
+          gitlab-token: ${{ secrets.GITLAB_TOKEN }}
+          gitlab-repo: kafudz/sxhkd
+          branches: all
+          sync-tags: true
+          # Keep GitLab-only branches/tags; enable only if this is a strict mirror.
+          prune: false
