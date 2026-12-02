@@ -30,3 +30,4 @@ jobs:
           sync-tags: true
           # Keep GitLab-only branches/tags; enable only if this is a strict mirror.
           prune: false
+          force: true
